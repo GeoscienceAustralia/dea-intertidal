@@ -1,8 +1,8 @@
 # Base image with:
-# - Ubuntu 22.04
-# - Python 3.10.12
-# - GDAL 3.7.3, released 2023/10/30
-FROM ghcr.io/osgeo/gdal:ubuntu-small-3.7.3
+# - Ubuntu 24.04
+# - Python 3.12.3
+# - GDAL 3.12.4
+FROM ghcr.io/osgeo/gdal:ubuntu-small-3.12.4
 
 ENV DEBIAN_FRONTEND=noninteractive \
     LC_ALL=C.UTF-8 \
