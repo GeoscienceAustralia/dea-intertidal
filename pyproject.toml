@@ -30,14 +30,14 @@ classifiers = [
     "Topic :: Scientific/Engineering :: Visualization",
     "Topic :: Scientific/Engineering :: Image Processing",
     "License :: OSI Approved :: Apache Software License",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
 ]
-requires-python = ">=3.10,<4.0"
+requires-python = ">=3.11,<4.0"
 dependencies = [
     "Bottleneck>=1.4.2",
+    "certifi>=2026.10.19",
     "click>=8.1.7",
     "cmocean>=4.0.0",
     "dea-tools>=0.4.7",
@@ -51,8 +51,8 @@ dependencies = [
     "pandas>=2.2.3",
     "pyogrio>=0.10.0",
     "pytz>=2024.1",
-    "rasterio>=1.4.1,<1.4.4",
-    "s3fs>=2024.9.0",
+    "rasterio>=1.4.1",
+    "s3fs>=2026.6.0",
     "seaborn>=0.13.2",
     "scikit-image>=0.24.0",
     "scipy>=1.14.1",
@@ -81,16 +81,37 @@ datacube = [
 
 [dependency-groups]
 dev = [
-    "aiohttp>=3.10.10",
-    "awscli>=1.38.1",
+    "aiohttp>=3.14.4",
+    "awscli>=1.45.28",
     "botocore>=1.37.1",
     "mdutils>=1.6.0",
     "pre-commit>=0.2.0",
-    "pytest>=6.0.0",
+    "pytest>=9.0.3",
     "pytest-dependency>=0.6.0",
     "pytest-cov>=6.0.0",
     "deptry>=0.20.0",
     "ruff>=0.1.0",
+]
+
+[tool.uv]
+# Minimum versions for transitive dependencies with known vulnerabilities
+constraint-dependencies = [
+    "filelock>=4.2.1",
+    "fsspec>=2026.6.0",
+    "geopy>=2.5.0",
+    "idna>=3.15",
+    "lxml>=6.1.0",
+    "mako>=1.4.2",
+    "msgpack>=1.2.3",
+    "multidict>=6.9.1",
+    "pillow>=13.0.0",
+    "pyasn1>=0.6.5",
+    "pygments>=2.20.0",
+    "requests>=2.33.0",
+    "setuptools>=84.1.0",
+    "tornado>=6.6.1",
+    "urllib3>=2.8.0",
+    "virtualenv>=21.14.10",
 ]
 
 [build-system]
@@ -113,7 +134,7 @@ packages = ["intertidal"]
 testpaths = ["tests"]
 
 [tool.ruff]
-target-version = "py310"     # Target Python 3.10 syntax
+target-version = "py311"     # Target Python 3.11 syntax
 line-length = 120            # Set max line length
 fix = true                   # Allow auto-fix when used without pre-commit
 lint.select = ["ALL"]
