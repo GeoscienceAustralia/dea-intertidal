@@ -33,7 +33,7 @@ RUN apt-get update && \
     rm -rf /var/lib/apt/lists/*
 
 # eMudhra/emSign CA compromise remediation.
-ARG UV_VERSION=0.13.4
+ARG UV_VERSION=0.13.13
 
 # Download and install the approved uv version.
 ADD https://astral.sh/uv/${UV_VERSION}/install.sh /uv-installer.sh
