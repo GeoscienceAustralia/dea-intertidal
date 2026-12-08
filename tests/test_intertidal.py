@@ -57,9 +57,13 @@ def test_intertidal_cli():
             "--tide_model",
             "FES2014",
         ],
+        catch_exceptions=False,
     )
-    assert result.exit_code == 0
-
+    assert result.exit_code == 0, (
+        f"\nCLI exit code: {result.exit_code}"
+        f"\nException: {result.exception!r}"
+        f"\nOutput:\n{result.output}"
+        )
 
 @pytest.mark.dependency(depends=["test_intertidal_cli"])
 def test_dem_accuracy(
@@ -230,10 +234,10 @@ def test_dem_accuracy(
         f"The latest integration test completed at **{latest_time}**. Compared to the previous run, it had an:"
     )
     items = [
-        f"RMSE accuracy of **{accuracy_df_local.RMSE[-1]:.2f} m ( {recent_diff.RMSE})**",
-        f"MAE accuracy of **{accuracy_df_local.MAE[-1]:.2f} m ( {recent_diff.MAE})**",
-        f"Bias of **{accuracy_df_local.Bias[-1]:.2f} m ( {recent_diff.Bias})**",
-        f"Pearson correlation of **{accuracy_df_local.Correlation[-1]:.3f} ( {recent_diff.Correlation})**",
+        f"RMSE accuracy of **{accuracy_df_local.RMSE.iloc[-1]:.2f} m ( {recent_diff.RMSE})**",
+        f"MAE accuracy of **{accuracy_df_local.MAE.iloc[-1]:.2f} m ( {recent_diff.MAE})**",
+        f"Bias of **{accuracy_df_local.Bias.iloc[-1]:.2f} m ( {recent_diff.Bias})**",
+        f"Pearson correlation of **{accuracy_df_local.Correlation.iloc[-1]:.3f} ( {recent_diff.Correlation})**",
     ]
     mdFile.new_list(items=items)
     mdFile.new_paragraph(Html.image(path="validation.jpg", size="950"))
