@@ -27,6 +27,8 @@ certifi = ">=2026.10.19"
 # Everything else resolves from pyproject.toml.
 [pypi-dependencies]
 dea-intertidal = { path = ".", editable = true, extras = ["datacube"] }
+# SQLAlchemy 2.1 maps postgresql:// URLs to psycopg 3 rather than psycopg2.
+sqlalchemy = "<2.1"
 
 # Minimum versions for transitive dependencies with known vulnerabilities.
 # Mirrors [tool.uv] constraint-dependencies in pyproject.toml, which pixi ignores.
