@@ -10,7 +10,9 @@ ENV DEBIAN_FRONTEND=noninteractive \
 
 # Install system dependencies and remove the compromised
 # emSign ECC Root CA - G3 certificate from the system trust store.
+# Upgrade first, as the base image predates Ubuntu security fixes.
 RUN apt-get update && \
+    apt-get upgrade -y && \
     apt-get install -y --no-install-recommends \
       curl \
       ca-certificates \
@@ -44,8 +46,10 @@ ENV PATH="/root/.local/bin:$PATH"
 ADD . /app
 WORKDIR /app
 
-# Sync exactly from uv.lock.
-RUN uv sync --locked --extra datacube
+# Sync exactly from uv.lock. --no-cache keeps downloaded sdists out of the
+# image; their bundled files (e.g. psycopg2's doc/requirements.txt) get
+# flagged by image scanners.
+RUN uv sync --locked --extra datacube --no-cache
 
 # Make the uv virtual environment accessible.
 ENV PATH="/app/.venv/bin:$PATH"
