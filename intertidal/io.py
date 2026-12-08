@@ -1124,12 +1124,13 @@ def prepare_for_export(
             "qa_coastal_connectivity": (np.uint16, 65535),
         }
 
-    # Apply to each array in the input `ds`
-    return ds.apply(
-        lambda x: _prepare_band(
-            x, custom_dtypes, float_dtype, output_location, overwrite
-        )
-    )
+    # Apply to each array in the input `ds`. Uses `assign` rather than
+    # `Dataset.map`, which in newer xarray restores each array's original
+    # attrs and so would discard the updated nodata values
+    return ds.assign({
+        name: _prepare_band(band, custom_dtypes, float_dtype, output_location, overwrite)
+        for name, band in ds.data_vars.items()
+    })
 
 
 def export_dataset_metadata(
