@@ -1991,9 +1991,11 @@ packages:
   - tqdm>=4.66.5
   - xarray-spatial>=0.4.0
   - xarray>=2024.9.0
+  - affine<3 ; extra == 'datacube'
   - datacube[performance,postgres,s3]>=1.9.10 ; extra == 'datacube'
   - eodatasets3>=0.30.9 ; extra == 'datacube'
   - odc-ui>=0.2.1 ; extra == 'datacube'
+  - sqlalchemy>=2.0,<2.1 ; extra == 'datacube'
   requires_python: '>=3.11,<4.0'
 - pypi: https://files.pythonhosted.org/packages/01/92/d01f4da5b204308a7e0da641896df9794ff28be31ef976f61a9509edf5a1/pystac_ext_pointcloud-1.0.2-py3-none-any.whl
   name: pystac-ext-pointcloud

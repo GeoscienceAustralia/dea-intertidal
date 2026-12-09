@@ -76,6 +76,10 @@ datacube = [
     "datacube[s3,performance,postgres]>=1.9.10",
     "eodatasets3>=0.30.9",
     "odc-ui>=0.2.1",
+    # SQLAlchemy 2.1 maps postgresql:// URLs to psycopg 3 rather than psycopg2.
+    "sqlalchemy>=2.0,<2.1",
+    # eodatasets3 serialises affine 3's (non-tuple) Affine as a dict, failing EO3 validation.
+    "affine<3",
 ]
 
 [dependency-groups]
