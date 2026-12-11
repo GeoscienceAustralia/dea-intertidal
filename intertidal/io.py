@@ -783,12 +783,12 @@ def _write_thumbnail(
         vmin = (
             vmin
             if vmin is not None
-            else da_reprojected.to_array().quantile(0.02).item()
+            else da_reprojected.to_dataarray().quantile(0.02).item()
         )
         vmax = (
             vmax
             if vmax is not None
-            else da_reprojected.to_array().quantile(0.98).item()
+            else da_reprojected.to_dataarray().quantile(0.98).item()
         )
 
         jpeg_data = da_reprojected.odc.to_rgba(vmin=vmin, vmax=vmax).odc.compress(

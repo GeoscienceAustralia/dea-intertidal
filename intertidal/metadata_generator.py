@@ -5,6 +5,7 @@ Generate ODC YAML and STAC JSON metadata for DEA coastal ecosystem products.
 """
 
 import json
+import os
 import pathlib
 import shutil
 import subprocess
@@ -868,6 +869,12 @@ def cli():
     default=True,
     help="Validate generated metadata (default: True)",
 )
+@click.option(
+    "--no-sign-request",
+    is_flag=True,
+    help="Read TIFs from S3 without signing requests. Use for public buckets "
+    "when your AWS credentials don't grant access to them",
+)
 @click.option("--verbose", is_flag=True, help="Verbose output")
 def generate(
     year: str,
@@ -887,6 +894,7 @@ def generate(
     tile_dir: str,
     output_dir: str,
     validate: bool,
+    no_sign_request: bool,
     verbose: bool,
 ):
     """
@@ -905,6 +913,11 @@ def generate(
             --version 1-0-0 \\
             --product-family coastalecosystems
     """
+    # Set as an environment variable rather than via rasterio.Env, as the TIFs
+    # are read lazily on dask worker threads where rasterio.Env doesn't apply
+    if no_sign_request:
+        os.environ["AWS_NO_SIGN_REQUEST"] = "YES"
+
     # Auto-detect product_family from product name if not specified
     if product_family is None:
         if "intertidal" in product.lower():

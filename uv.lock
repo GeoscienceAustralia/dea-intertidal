@@ -1154,9 +1154,11 @@ dependencies = [
 
 [package.optional-dependencies]
 datacube = [
+    { name = "affine" },
     { name = "datacube", extra = ["performance", "postgres", "s3"] },
     { name = "eodatasets3" },
     { name = "odc-ui" },
+    { name = "sqlalchemy" },
 ]
 
 [package.dev-dependencies]
@@ -1175,6 +1177,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
+    { name = "affine", marker = "extra == 'datacube'", specifier = "<3" },
     { name = "bottleneck", specifier = ">=1.4.2" },
     { name = "click", specifier = ">=8.1.7" },
     { name = "cmocean", specifier = ">=4.0.0" },
@@ -1197,6 +1200,7 @@ requires-dist = [
     { name = "scikit-image", specifier = ">=0.24.0" },
     { name = "scipy", specifier = ">=1.14.1" },
     { name = "seaborn", specifier = ">=0.13.2" },
+    { name = "sqlalchemy", marker = "extra == 'datacube'", specifier = ">=2.0,<2.1" },
     { name = "sunriset", specifier = ">=1.0" },
     { name = "tqdm", specifier = ">=4.66.5" },
     { name = "xarray", specifier = ">=2024.9.0" },
