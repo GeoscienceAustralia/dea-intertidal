@@ -39,10 +39,6 @@ dependencies = [
     "Bottleneck>=1.4.2",
     "click>=8.1.7",
     "cmocean>=4.0.0",
-    # dask 2026.11 intermittently loses fused datacube task keys between the
-    # low and high tide loads in composites.py (KeyError: 'dataset-dc_load_...').
-    "dask<2026.4",
-    "distributed<2026.4",
     "dea-tools>=0.4.7",
     "eo-tides>=0.10.4",
     "folium>=0.16.0",
