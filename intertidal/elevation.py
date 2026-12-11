@@ -944,7 +944,7 @@ def elevation(
             f"{run_id}: Masking nodata and adding tide heights to satellite data array"
         )
         satellite_ds["tide_m"] = tide_m.where(
-            ~satellite_ds.to_array().isel(variable=0).isnull().drop_vars("variable")
+            ~satellite_ds.to_dataarray().isel(variable=0).isnull().drop_vars("variable")
         )
 
     # Flatten array from 3D (time, y, x) to 2D (time, z) and drop pixels
@@ -1002,6 +1002,9 @@ def elevation(
             corr,  # Correlation
             clear,  # Clear count
         ],
+        # The current defaults, passed explicitly because xarray will change them
+        join="outer",
+        compat="no_conflicts",
     )
 
     # Unstack all layers back into their original spatial dimensions
