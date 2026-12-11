@@ -47,6 +47,19 @@ tornado = ">=6.6.1"
 urllib3 = ">=2.8.0"
 virtualenv = ">=21.14.10"
 
+# Temporary: match the uv.lock compute stack, which hasn't hit the intermittent
+# dask KeyError in test_tidal_composites_cli. Dask alone wasn't enough.
+xarray = "==2026.2.0"
+datacube = "==1.9.12"
+odc-algo = "==1.1.1"
+odc-geo = "==0.5.1"
+odc-loader = "==0.6.4"
+dask = "==2026.3.0"
+distributed = "==2026.3.0"
+bokeh = "==3.9.0"
+toolz = "==1.1.0"
+cloudpickle = "==3.1.2"
+
 # ---------------------------------------------------------------------------
 # Dev tools (mirrors the `dev` dependency group in pyproject.toml)
 # ---------------------------------------------------------------------------
